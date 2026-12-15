@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-022036-2656-ErdosHallStrictGapsForInfinitelyManyFactorials",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e7ad2315b66def2c6eb5ebb596b787e04828de40528a6748328bc02a7f64cb42",
+      "source": {
+        "revision": "a1a666bb8dffb403fa79cb6a2d8e6228c40ef736",
+        "path": "README.md",
+        "sha256": "b440026e8b7fa394af5e83e3043fe1040ab19b131ed61b2b5d8955ad2645a25e",
+        "authors": [
+          "Paul Erdős",
+          "Richard R. Hall"
+        ],
+        "locator": "第 2 节，印本第 481 页，式 (1)，依据作者报告的十阶乘实例和后续 Formal Conjectures 题面校读。",
+        "prior_credit": "Erdős 和 Hall 提出无穷多阶乘的问题，并归功于与 John Selfridge 合作得到的十阶乘实例。Formal Conjectures 记录该实例及经过校读的无穷性命题。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For positive integers $k,n$, let $t_k(n)$ be the least positive integer $m$ for which\n$$\nn\\mid\\prod_{j=0}^{k-1}(m+j).\n$$\n\nAre there infinitely many positive integers $m$ such that for every integer $i$ with $2\\le i<m$,\n$$\nt_i(m!)<t_{i-1}(m!)-1?\n$$",
+          "title": "Erdős–Hall’s strict gaps between least starts for infinitely many factorials (E394)",
+          "value": "It asks whether the decrease by at least two at every interior length occurs for infinitely many factorial moduli."
+        },
+        "zh": {
+          "statement": "对正整数 $k,n$，令 $t_k(n)$ 为满足下列整除条件的最小正整数 $m$。\n$$\nn\\mid\\prod_{j=0}^{k-1}(m+j).\n$$\n\n是否存在无穷多个正整数 $m$，使每个满足 $2\\le i<m$ 的整数 $i$ 都有\n$$\nt_i(m!)<t_{i-1}(m!)-1?\n$$",
+          "title": "埃尔德什–霍尔关于无穷多阶乘的最小起点严格间隔问题（E394）",
+          "value": "它询问是否有无穷多阶乘模数，使所有内部长度的最小起点都比前一级至少小二。"
+        }
+      }
+    }
+  }
 }
