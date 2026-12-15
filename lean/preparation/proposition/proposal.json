@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $k,n$, let $t_k(n)$ be the least positive integer $m$ for which\n$$\nn\\mid\\prod_{j=0}^{k-1}(m+j).\n$$",
+      "id": "least-positive-start",
+      "lean_fragment": "noncomputable def erdos394LeastStart (k n : ℕ) : ℕ :=\n  sInf {m : ℕ | 0 < m ∧ n ∣ ∏ j ∈ range k, (m + j)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there infinitely many positive integers $m$ such that for every integer $i$ with $2\\le i<m$,\n$$\nt_i(m!)<t_{i-1}(m!)-1?\n$$",
+      "id": "infinitely-many-factorial-indices",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Set.Infinite {m : ℕ | 0 < m ∧ ∀ i : ℕ, 2 ≤ i → i < m →\n    erdos394LeastStart i (Nat.factorial m) <\n      erdos394LeastStart (i - 1) (Nat.factorial m) - 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在无穷多个正整数 $m$，使每个满足 $2\\le i<m$ 的整数 $i$ 都有",
+      "id": "every-interior-length",
+      "lean_fragment": "∀ i : ℕ, 2 ≤ i → i < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "t_i(m!)<t_{i-1}(m!)-1?",
+      "id": "strict-gap-at-common-modulus",
+      "lean_fragment": "erdos394LeastStart i (Nat.factorial m) <\n      erdos394LeastStart (i - 1) (Nat.factorial m) - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6ac33490671312784abfe18d2c7b7591ce6d14c4",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition fixes the positive starting point, the common factorial modulus and the full range of adjacent lengths so that either a proof or a disproof answers the infinitude question.",
+      "credit": "Paul Erdős and Richard R. Hall posed this question in 1978 and credited joint work with John Selfridge for the example at ten factorial. Formal Conjectures records the example and the corresponding adjacent-length question.",
+      "motivation": "Divisibility by a factorial can first occur at different starting points as the consecutive block gets longer. The question asks whether every interior step moves that first starting point down by at least two for infinitely many factorials.",
+      "statement": "For positive integers $k,n$, let $t_k(n)$ be the least positive integer $m$ for which\n$$\nn\\mid\\prod_{j=0}^{k-1}(m+j).\n$$\n\nAre there infinitely many positive integers $m$ such that for every integer $i$ with $2\\le i<m$,\n$$\nt_i(m!)<t_{i-1}(m!)-1?\n$$",
+      "title": "Erdős–Hall’s strict gaps between least starts for infinitely many factorials (E394)"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题写明正起点、共同的阶乘模数及相邻长度的完整范围。证明或否证该命题即可回答校读后的无穷性问题。",
+      "credit": "保罗·埃尔德什和理查德·R. 霍尔在 1978 年提出此问，并将十阶乘实例归功于与约翰·塞尔弗里奇的合作。Formal Conjectures 记录了该实例及相应的相邻长度命题。",
+      "motivation": "增加连续整数的乘积长度，可以使满足阶乘整除条件的第一个起点提前。原问研究是否有无穷多阶乘，使每个内部长度的起点都比前一级至少提前二。",
+      "statement": "对正整数 $k,n$，令 $t_k(n)$ 为满足下列整除条件的最小正整数 $m$。\n$$\nn\\mid\\prod_{j=0}^{k-1}(m+j).\n$$\n\n是否存在无穷多个正整数 $m$，使每个满足 $2\\le i<m$ 的整数 $i$ 都有\n$$\nt_i(m!)<t_{i-1}(m!)-1?\n$$",
+      "title": "埃尔德什–霍尔关于无穷多阶乘的最小起点严格间隔问题（E394）"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-022036-2656-ErdosHallStrictGapsForInfinitelyManyFactorials",
+  "review_scope": {
+    "boundary_cases": "m=1、2 时内部区间为空，这两个索引只带来有限个平凡实例。i=2 比较长度二与一，i=m−1 是最后一项。i=1 会要求原定义未覆盖的长度零，i=m 会给出 1<1。",
+    "correspondence": {
+      "conclusion": "满足全部相邻间隔条件的正整数 m 组成无穷集。每条条件等价于当前最小起点加二小于等于上一级最小起点。",
+      "correspondence": "冻结稿英文第 5–13、21 行和中文第 39–47、51 行逐项对应 Target.lean 第 6–12 行。固定上游第 123–126 行的无限集至多多出 m=0，有限个元素的删减保留无限性。",
+      "definitions": "对正长度 k 与正模数 n，取使 n 整除连续 k 个整数之积的最小正起点。冻结稿的乘积从偏移 0 到 k−1，对应 Lean 的 Finset.range k。",
+      "hypotheses": "对每个候选正整数 m，使用共同模数 m!。全部整数 2≤i<m 都须满足不等式，故左右的长度 i 与 i−1 均为正。",
+      "reviewer": "site-review-qlkAMg8VJQIjHwiGa-z5yVKBtj560UtbWQrXeGdoT7o",
+      "scope": "回答的是第 481 页式（1）的真假。给出肯定证明或给出否定证明，都能回答校读后的原问。式（2）、式（3）、平均阶猜想和靠近阶乘尾部的起点问题各有独立目标。",
+      "source_statement": "ErHa78 第 2 节印本第 481 页（PDF 第 3 页），式（1）及紧随其后的 Selfridge 十阶乘实例。式（1）的阶乘与下标依据实例及固定 Formal Conjectures 声明校读。"
+    },
+    "dependencies": "冻结文件只导入 Mathlib，命题依赖自然数下确界、有限乘积、阶乘和集合无限性。固定 Formal Conjectures 声明与十阶乘计算用于源码比对。审查涵盖原文、字节摘要和同版 KaTeX 渲染。",
+    "domains": "自然数实现覆盖正规定义域的全部输入。凡在目标中调用最小起点时，长度至少为一，阶乘模数为正。满足 2≤i<m 的整数与对应自然数一一对应。",
+    "nonvacuity": "正模数 n 和正长度 k 可取起点 n，确保取自然数下确界的集合非空。独立枚举 10! 的九个最小起点，验证八个内部间隔全都满足，最小实际下降为七。",
+    "preparer": "site-publication-6ac33490671312784abfe18d2c7b7591ce6d14c4",
+    "reviewer": "site-review-qlkAMg8VJQIjHwiGa-z5yVKBtj560UtbWQrXeGdoT7o",
+    "source_sha256": "eb582fc66c7416124253e8d6d991cba5240590751eb6b0e8950acaac446a9573",
+    "target_digest": "e7ad2315b66def2c6eb5ebb596b787e04828de40528a6748328bc02a7f64cb42"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Richard R. Hall"
+    ],
+    "locator": "第 2 节，印本第 481 页，式 (1)，依据作者报告的十阶乘实例和后续 Formal Conjectures 题面校读。",
+    "path": "README.md",
+    "prior_credit": "Erdős 和 Hall 提出无穷多阶乘的问题，并归功于与 John Selfridge 合作得到的十阶乘实例。Formal Conjectures 记录该实例及经过校读的无穷性命题。",
+    "revision": "6ac33490671312784abfe18d2c7b7591ce6d14c4",
+    "sha256": "eb582fc66c7416124253e8d6d991cba5240590751eb6b0e8950acaac446a9573"
+  },
+  "source_digest": "eb582fc66c7416124253e8d6d991cba5240590751eb6b0e8950acaac446a9573",
+  "sources": {
+    "README.md": {
+      "sha256": "eb582fc66c7416124253e8d6d991cba5240590751eb6b0e8950acaac446a9573"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Nat Filter Finset\nopen scoped Asymptotics Topology Nat\n\nnoncomputable def erdos394LeastStart (k n : ℕ) : ℕ :=\n  sInf {m : ℕ | 0 < m ∧ n ∣ ∏ j ∈ range k, (m + j)}\n\ndef wishpool_target_prop : Prop :=\n  Set.Infinite {m : ℕ | 0 < m ∧ ∀ i : ℕ, 2 ≤ i → i < m →\n    erdos394LeastStart i (Nat.factorial m) <\n      erdos394LeastStart (i - 1) (Nat.factorial m) - 1}\n",
+    "state": "preparing",
+    "target_digest": "e7ad2315b66def2c6eb5ebb596b787e04828de40528a6748328bc02a7f64cb42"
+  },
+  "target_id": "proposition"
+}
