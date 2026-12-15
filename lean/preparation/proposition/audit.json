@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k=1 时只剩首因子并得 t₁(n)=n。若 m=0 被纳入，零乘积会改变整个最小起点定义。",
+      "clause": "least-positive-start",
+      "conclusion": "非空自然数集合的 sInf 就是其最小元，因此返回值同时保证正性、整除和最小性。",
+      "definitions": "Lean 的 range k 包含偏移 0 至 k−1，乘积给出从起点开始的连续 k 项。条件 0<m 明确排除零起点。",
+      "dependencies": "依赖 Mathlib 的自然数 sInf、整除与 Finset.range 乘积的语义。与固定上游第 38–54 行的定义及最小性接口相符。",
+      "hypotheses": "所有实际调用都满足正长度和正模数。因为第零个偏移存在，选起点 n 时首因子为 n。",
+      "nonvacuity": "对任意正 n 与正 k，起点 n 给出显式见证。n=1 时第一个正起点是一，定义依然适用。",
+      "quantifiers": "每一对正长度 k 和正模数 n 各自确定一个起点，最小值遍历所有满足条件的正自然数。",
+      "scope_and_credit": "出处为 Erdős–Hall 第 481 页首段的定义。冻结稿英文第 5–8 行和中文第 39–42 行对应 Target.lean 第 6–7 行。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=1 与 m=2 的内部条件为空。与固定上游定义相比，正性筛选至多删去 m=0，集合是否无限保持等价。",
+      "clause": "infinitely-many-factorial-indices",
+      "conclusion": "肯定方向证明集合无限。否定方向证明该集合有限，等价于充分大的每个 m 都存在一个失败的内部长度。",
+      "definitions": "集合成员由同一个 m 决定阶乘模数与内部长度范围。Nat.factorial m 对应正文的 m!。",
+      "dependencies": "依赖自然数有限集合有上界及无限集删去有限个元素仍无限。上游阶乘变体的 Lean 源码提供比对依据。",
+      "hypotheses": "外层 0<m 精确匹配正文的正整数要求。每个合格的 m 必须同时通过该 m 的全部内部长度。",
+      "nonvacuity": "十阶乘例为合格集合提供一个含八次实质比较的元素。证明集合无限仍需要处理任意大的索引。",
+      "quantifiers": "Set.Infinite 作用于所有满足条件的正阶乘索引 m 的集合，与存在任意大的合格 m 等价。",
+      "scope_and_credit": "原问见 Erdős–Hall 第 481 页式（1）所在段落。冻结稿英文第 10–13 行对应 Target.lean 第 9–12 行。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i=1 引入未定义的 t₀。若给空积赋值一，则十阶乘处也不存在正起点。若把 i=m 纳入，tₘ(m!)=1 与 tₘ₋₁(m!)=2 会要求 1<1。",
+      "clause": "every-interior-length",
+      "conclusion": "首个比较在长度二和一之间，最后比较在长度 m−1 和 m−2 之间。两项之间的每条相邻比较都需要成立。",
+      "definitions": "自然数 i 在此区间内本身为正，且 i−1 为普通整数减法所得的正长度，可逐一对应正文整数。",
+      "dependencies": "用同页 tₘ₋₁(m!)=2 和 tₘ(m!)=1 核对上边界。固定 Formal Conjectures 第 123–136 行把两端写入声明。",
+      "hypotheses": "印本写 1≤i≤n−1。原定义的正长度范围及固定声明使 i 的校读下界为二，上界 n−1 等价于 i<n。",
+      "nonvacuity": "m≥3 时至少有 i=2。原载 m=10 实例需要检验 i=2 到 i=9 的八项比较。",
+      "quantifiers": "每个 m 各自全称量化 i。两个蕴涵的前提共同限定整数区间 2≤i<m，覆盖包括端点在内的全部合法 i。",
+      "scope_and_credit": "冻结稿中文第 44 行对应 Target.lean 第 10 行。原作者与 Selfridge 的十阶乘实例检验了这个区间的读法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "右端上一级起点若为一或二，任何正起点都无法满足严格间隔。将严格小于放松为小于等于会允许只下降一。",
+      "clause": "strict-gap-at-common-modulus",
+      "conclusion": "Lean 保留严格小于和右端减一，故每次起点至少下降二。独立算出的十阶乘相邻差最小值为七。",
+      "definitions": "起点为整数。对自然数 a、b，a<b−1 等价于 a+2≤b。即使 b≤1，截断减法也使两个条件同时为假。",
+      "dependencies": "原刊式（1）后的十阶乘报告与上游第 133–156 行的九个最小值相互核对。冻结 Lean 比较使用本地定义。",
+      "hypotheses": "右端必须代入同一个阶乘。按印本右端 n，在 n=10、i=2 时会要求 512000<9，与作者实例矛盾。",
+      "nonvacuity": "十阶乘在 i=2 的校读比较为 512000<3628799，在 i=9 为 2<8，两者均由独立整数计算复核。",
+      "quantifiers": "全称范围内每个 i 都用同一个 m! 比较左右起点，唯一变化是从上一级长度 i−1 增加到长度 i。",
+      "scope_and_credit": "冻结稿第 12、46 行对应 Target.lean 第 11–12 行。原作者与 Selfridge 的实例支持校读，固定上游第 123–126 行仍将无限性写作开放目标。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "44669e07deadb8788122230ae7166b0c172a1971e7e9beef83da5cd2cc8f52ba",
+  "repository": "lean4human/L4H-20261215-022036-2656-ErdosHallStrictGapsForInfinitelyManyFactorials",
+  "reviewer_operation": "site-review-qlkAMg8VJQIjHwiGa-z5yVKBtj560UtbWQrXeGdoT7o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 481 页先定义正起点，再以式（1）问是否有无穷多阶乘满足每次下降至少二，并立即举作者与 Selfridge 得到的 n=10。印本右端模数 n 与该例在 i=2 矛盾，印本 i=1 还会调用长度零。把右端校为同一 n!，把范围校为 2≤i<n，既让全部长度处于正定义域，也逐项复现十阶乘例。此读法与固定 Formal Conjectures 第 123–136 行相同。冻结目标完整表达该读法。其否定等价于充分大的每个阶乘索引至少有一个内部长度违反间隔，因此真假都可由这个闭合命题处理。",
+  "source_digest": "eb582fc66c7416124253e8d6d991cba5240590751eb6b0e8950acaac446a9573",
+  "target_id": "proposition"
+}
